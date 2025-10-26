@@ -1,0 +1,12 @@
+# Python cache
+__pycache__/
+
+# Sensitive keys
+keys/
+
+# Output files
+outputs/
+
+# Optional: compiled Python files
+*.pyc
+

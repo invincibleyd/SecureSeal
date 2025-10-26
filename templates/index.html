@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Encrypted e-Sign & PNG</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="card">
+    <h1>Encrypted e-Sign & Certificate</h1>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="alert">
+        {% for m in messages %}<div>{{ m }}</div>{% endfor %}
+      </div>
+    {% endif %}
+    {% endwith %}
+
+    <section>
+      <h2>1. Sign & Encode (TXT / DOCX → Signed + Encrypted PNG)</h2>
+      <form action="{{ url_for('encode') }}" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".txt,.docx" required>
+        <button type="submit">Sign & Generate PNG</button>
+      </form>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>2. Decode & Verify (PNG → Decrypted TXT/DOCX)</h2>
+      <form action="{{ url_for('decode') }}" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".png" required>
+        <div class="output-choice">
+          <label><input type="radio" name="output" value="txt" checked> Download as TXT</label>
+          <label><input type="radio" name="output" value="docx"> Download as DOCX</label>
+        </div>
+        <div class="form-buttons">
+          <button type="submit">Download Decoded</button>
+          <button formaction="{{ url_for('preview') }}" formmethod="post" formnovalidate>Preview & Verify</button>
+        </div>
+      </form>
+
+      {% if result is not none %}
+        <div class="preview">
+          <h3>Preview</h3>
+          <div class="meta">Signature verified: <strong>{{ '✅ Yes' if verified else '❌ No' }}</strong></div>
+          <pre>{{ result }}</pre>
+        </div>
+      {% endif %}
+    </section>
+
+    <footer>
+      <small>Keys are stored locally in <code>/keys</code>. Outputs in <code>/outputs</code>.</small>
+    </footer>
+  </div>
+</body>
+</html>
